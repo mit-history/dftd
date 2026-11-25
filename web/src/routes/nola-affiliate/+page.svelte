@@ -11,9 +11,9 @@
   <section class="affiliates-section" aria-label="New Orleans affiliated project">
     <a href={base + '/timeline'}>Back to Dataset Timelines</a>
     <p class="intro-text">
-      Our New Orleans data was generously provided by Professor Jeffery Leichman of Louisiana State University (LSU).
+      Our New Orleans data was generously provided by Professor Jeffrey Leichman of Louisiana State University (LSU).
       He led a team of LSU students who extracted information regarding performances given in all New Orleans theaters
-      in the early nineteenth century from the periodical Le Moniteur de la Louisiane.
+      in the early nineteenth century from the periodical <cite>Le Moniteur de la Louisiane</cite>.
     </p>
     <div class="image-gallery">
         <a href={base + '/images/new-orleans-img1.jpg'} target="_blank" rel="noopener noreferrer" aria-label="View the Théâtre Saint-Philippe illustration at full size">

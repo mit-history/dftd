@@ -75,7 +75,7 @@
           <u>Madrid</u>: Our data for the Teatro de la Cruz and the Teatro del Príncipe are derived from a digital transcription of the print work <i>Cartelera teatral madrilena del siglo XVIII: 1708-1808</i>, eds. René Andioc and Mireille Coulon (Toulouse: Presses universitaires du Mirail, 1996).  We thank Professor Coulon for permission to use the data she and Professor Andioc compiled.
         </li>
         <li>
-          <u>New Orleans</u>: Our New Orleans data was generously provided by Professor Jeffery Leichman of Louisiana State University (LSU). He led a team of LSU students who extracted information regarding performances given in four New Orleans theaters in the early nineteenth century from the daily periodical <i>Le Moniteur de Louisane</i>."
+          <u>New Orleans</u>: Our New Orleans data was generously provided by Professor Jeffrey Leichman of Louisiana State University (LSU). He led a team of LSU students who extracted information regarding performances given in all New Orleans theaters in the early nineteenth century from the periodical <cite>Le Moniteur de la Louisiane</cite>.
         </li>
       </ul>
 

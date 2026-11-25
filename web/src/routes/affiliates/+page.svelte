@@ -4,6 +4,7 @@
 
 <script>
   import { base } from '$app/paths';
+  import { datasetColors } from '../popup_config.js';
 
   const projects = [
     {
@@ -151,6 +152,17 @@
     </div>
 
 
+    <div class="project-card" style:border-color={datasetColors.newOrleans}>
+      <a href={base + '/nola-affiliate'} class="project-title">
+        <img class="new-orleans-image" src={base + '/images/new-orleans-img1.jpg'} alt="Historical illustration of the Théâtre Saint-Philippe façade">
+        New Orleans Data, 1805-1813.
+      </a>
+
+      <p style="text-align: center;">
+        Project Contact: Jeffrey Leichman.
+        [<a href="mailto:jleichman@lsu.edu" style="color: #335c67;">jleichman@lsu.edu</a>]
+      </p>
+    </div>
   </div>
   </section>
 </main>
@@ -271,6 +283,10 @@
     object-position: center;
     border-radius: 8px;
     margin-bottom: 1rem;
+  }
+
+  .project-card .new-orleans-image {
+    object-position: center 55%;
   }
 
   .project-title {

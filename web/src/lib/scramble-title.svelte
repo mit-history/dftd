@@ -6,7 +6,8 @@
     { lang: 'fr', text: 'Scènes transnationales' },
     { lang: 'es', text: 'Escenarios transnacionales' },
     { lang: 'nl', text: 'Transnationale podia' },
-    { lang: 'da', text: 'Transnationale scener' }
+    { lang: 'da', text: 'Transnationale scener' },
+    { lang: 'ht', text: 'Teyat transnasyonal' }
   ];
   const characters = 'abcdefghijklmnopqrstuvwxyz-_/.';
   let titleElement;
