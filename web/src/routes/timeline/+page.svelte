@@ -36,13 +36,13 @@
     },
     {
       name: 'Teatro de la Cruz (Madrid)',
-      // link: '',
+      link: base + '/madrid-affiliates',
       ranges: [data.ranges.madridCruz],
       color: '#97BBF5'
     },
     {
       name: 'Teatro del Príncipe (Madrid)',
-      // link: '',
+      link: base + '/madrid-affiliates',
       ranges: [data.ranges.madridPrincipe],
       color: '#9C6B4E'
     },

@@ -1,5 +1,5 @@
 <svelte:head>
-  <title>Affiliated Projects</title>
+  <title>Affiliated Projects and Datasets</title>
 </svelte:head>
 
 <script>
@@ -52,7 +52,7 @@
   <section class="hero" style="background-image: url('{base}/images/affiliated_projects_banner.jpg')">
     <div class="hero-overlay">
       <div class="hero-content">
-        <h1>Affiliated Projects</h1>
+        <h1>Affiliated Projects and Datasets</h1>
       </div>
     </div>
   </section>
@@ -152,14 +152,20 @@
     </div>
 
 
+    <a class="project-card project-title madrid-card" href={base + '/madrid-affiliates'}
+      style:--cruz-color={datasetColors.madridCruz} style:--principe-color={datasetColors.madridPrincipe}>
+      <img src={base + '/images/principe-theater.jpg'} alt="Painting of a masked ball inside the Teatro del Príncipe">
+      Teatro del Príncipe and Teatro de la Cruz (Madrid)
+    </a>
+
     <div class="project-card" style:border-color={datasetColors.newOrleans}>
       <a href={base + '/nola-affiliate'} class="project-title">
         <img class="new-orleans-image" src={base + '/images/new-orleans-img1.jpg'} alt="Historical illustration of the Théâtre Saint-Philippe façade">
-        New Orleans Data, 1805-1813.
+        New Orleans Data, 1805-1813
       </a>
 
       <p style="text-align: center;">
-        Project Contact: Jeffrey Leichman.
+        Project Contact: Jeffrey Leichman
         [<a href="mailto:jleichman@lsu.edu" style="color: #335c67;">jleichman@lsu.edu</a>]
       </p>
     </div>
@@ -269,6 +275,13 @@
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     border-style: solid;
     border-width: 3px;
+  }
+
+  .madrid-card {
+    border-color: transparent;
+    background:
+      linear-gradient(white, white) padding-box,
+      linear-gradient(to right, var(--cruz-color) 50%, var(--principe-color) 50%) border-box;
   }
 
   .project-card:hover {

@@ -15,6 +15,7 @@
   onMount(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let index = 0;
+    let cycleComplete = false;
     let interval;
     let frame;
     function renderText(text) {
@@ -48,6 +49,10 @@
 
     function nextTitle() {
       index = (index + 1) % titles.length;
+      if (index === 0) {
+        cycleComplete = true;
+        clearInterval(interval);
+      }
       const target = titles[index];
       const letters = measureLetters(target.text);
       const started = performance.now();
@@ -101,7 +106,7 @@
       if (preference.matches) {
         index = 0;
         settle(titles[0]);
-      } else if (!document.hidden) {
+      } else if (!cycleComplete && !document.hidden) {
         interval = setInterval(nextTitle, 5000);
       }
     }

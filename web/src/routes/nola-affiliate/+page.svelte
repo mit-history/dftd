@@ -16,12 +16,8 @@
       in the early nineteenth century from the periodical <cite>Le Moniteur de la Louisiane</cite>.
     </p>
     <div class="image-gallery">
-        <a href={base + '/images/new-orleans-img1.jpg'} target="_blank" rel="noopener noreferrer" aria-label="View the Théâtre Saint-Philippe illustration at full size">
-          <img src={base + '/images/new-orleans-img1.jpg'} alt="Historical illustration of the Théâtre Saint-Philippe façade, captioned 1810" />
-        </a>
-        <a href={base + '/images/new-orleans-img2.png'} target="_blank" rel="noopener noreferrer" aria-label="View the New Orleans playhouse proposal at full size">
-          <img src={base + '/images/new-orleans-img2.png'} alt="Bilingual French and English proposal for a playhouse in New Orleans" />
-        </a>
+      <img src={base + '/images/new-orleans-img1.jpg'} alt="Historical illustration of the Théâtre Saint-Philippe façade, captioned 1810" />
+      <img src={base + '/images/new-orleans-img2.png'} alt="Bilingual French and English proposal for a playhouse in New Orleans" />
     </div>
   </section>
 </main>
@@ -53,15 +49,10 @@
     gap: 1rem;
   }
 
-  .image-gallery a {
-    display: flex;
-    justify-content: center;
-    min-width: 0;
-  }
-
   .image-gallery img {
     display: block;
     width: auto;
+    min-width: 0;
     height: min(30rem, 52vw);
     max-width: 100%;
     object-fit: contain;
