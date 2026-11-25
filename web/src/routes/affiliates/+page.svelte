@@ -99,20 +99,20 @@
       </p>
     </div>
 
-    <div class="project-card" style="border-color: #FFFFFF;">
-      <a href="https://repcomit18.mesu.sorbonne-universite.fr/" target="_blank" class="project-title">
-      <img src={base + '/images/comedie_italienne.jpg'} alt="Répertoire de la Comédie-Italienne de Paris">
-      Répertoire de la Comédie-Italienne de Paris</a>
+    <div class="project-card" style:border-color={datasetColors.newOrleans}>
+      <a href={base + '/nola-affiliate'} class="project-title">
+        <img class="new-orleans-image" src={base + '/images/new-orleans-img1.jpg'} alt="Historical illustration of the Théâtre Saint-Philippe façade">
+        New Orleans Data, 1805-1813
+      </a>
 
       <p style="text-align: center;">
-        Project Contact: Emanuele DeLuca
-        [<a href="mailto:Emanuele.De-Luca@univ-cotedazur.fr" style="color: #335c67;">
-          Emanuele.De-Luca@univ-cotedazur.fr
-        </a>]
+        Project Contact: Jeffrey Leichman
+        [<a href="mailto:jleichman@lsu.edu" style="color: #335c67;">jleichman@lsu.edu</a>]
       </p>
     </div>
 
-    <div class="project-card" style="border-color: #DF789A;">
+    <div class="project-card split-border"
+      style:--border-left={datasetColors.coventGarden} style:--border-right={datasetColors.druryLane}>
       <a href="https://www.theatronomics.com/" target="_blank" class="project-title">
       <img src={base + '/images/Theatronomics Map 2[21].jpg.jpeg'} alt="London Theater">
       Theatronomics (London)</a>
@@ -125,7 +125,8 @@
       </p>
     </div>
 
-    <div class="project-card" style="border-color: #4DA011;">
+    <div class="project-card split-border"
+      style:--border-left={datasetColors.coventGarden} style:--border-right={datasetColors.druryLane}>
       <a href="https://londonstagedatabase.uoregon.edu/" target="_blank" class="project-title">
       <img src={base + '/images/london_stage_database.jpeg'} alt="London Stage Database">
       London Stage Database</a>
@@ -152,21 +153,29 @@
     </div>
 
 
-    <a class="project-card project-title madrid-card" href={base + '/madrid-affiliates'}
-      style:--cruz-color={datasetColors.madridCruz} style:--principe-color={datasetColors.madridPrincipe}>
-      <img src={base + '/images/principe-theater.jpg'} alt="Painting of a masked ball inside the Teatro del Príncipe">
-      Teatro del Príncipe and Teatro de la Cruz (Madrid)
-    </a>
-
-    <div class="project-card" style:border-color={datasetColors.newOrleans}>
-      <a href={base + '/nola-affiliate'} class="project-title">
-        <img class="new-orleans-image" src={base + '/images/new-orleans-img1.jpg'} alt="Historical illustration of the Théâtre Saint-Philippe façade">
-        New Orleans Data, 1805-1813
+    <div class="project-card split-border"
+      style:--border-left={datasetColors.madridCruz} style:--border-right={datasetColors.madridPrincipe}>
+      <a href={base + '/madrid-affiliates'} class="project-title">
+        <img src={base + '/images/principe-theater.jpg'} alt="Painting of a masked ball inside the Teatro del Príncipe">
+        Teatro del Príncipe and Teatro de la Cruz (Madrid)
       </a>
 
       <p style="text-align: center;">
-        Project Contact: Jeffrey Leichman
-        [<a href="mailto:jleichman@lsu.edu" style="color: #335c67;">jleichman@lsu.edu</a>]
+        Project Contact: Jeff Ravel
+        [<a href="mailto:ravel@mit.edu" style="color: #335c67;">ravel@mit.edu</a>]
+      </p>
+    </div>
+
+    <div class="project-card" style="border-color: #FFFFFF;">
+      <a href="https://repcomit18.mesu.sorbonne-universite.fr/" target="_blank" class="project-title">
+      <img src={base + '/images/comedie_italienne.jpg'} alt="Répertoire de la Comédie-Italienne de Paris">
+      Répertoire de la Comédie-Italienne de Paris</a>
+
+      <p style="text-align: center;">
+        Project Contact: Emanuele DeLuca
+        [<a href="mailto:Emanuele.De-Luca@univ-cotedazur.fr" style="color: #335c67;">
+          Emanuele.De-Luca@univ-cotedazur.fr
+        </a>]
       </p>
     </div>
   </div>
@@ -277,11 +286,11 @@
     border-width: 3px;
   }
 
-  .madrid-card {
+  .split-border {
     border-color: transparent;
     background:
       linear-gradient(white, white) padding-box,
-      linear-gradient(to right, var(--cruz-color) 50%, var(--principe-color) 50%) border-box;
+      linear-gradient(to right, var(--border-left) 50%, var(--border-right) 50%) border-box;
   }
 
   .project-card:hover {
