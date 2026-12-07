@@ -130,6 +130,27 @@ export function authorBubble(data, origin, season = 0, threshold = [0,0], season
 
   const percent = mode == "percentage";
 
+  const madridShortened = {
+    "Pedro Calderón de la Barca": "Calderón",
+    "Félix Lope de Vega y Carpio": "Lope de Vega",// (or just Lope if too long)
+    "Tirso de Molina": "Tirso",
+    "Ramón de la Cruz": "Cruz",
+    "William Shakespeare": "Shakespeare",
+    "Jean Racine": "Racine",
+    "Pietro Metastasio": "Metastasio",
+    "José de Cañizares": "Cañizares",
+    "Luis Vélez de Guevara": "Vélez de Guevara",
+    "Luciano Francisco Comella": "Comella",
+    "Agustín Moreto y Cavana": "Moreto",
+    "Leandro Fernández de Moratín": "Moratín",
+    "Antonio de Zamora": "Zamora",
+    "Francisco de Rojas Zorrilla": "Zorrilla",
+    "Juan Salvo y Vela": "Salvo y Vela",
+    "Juan de Matos Fragoso": "Fragoso",
+    "Diego Jiménez de Enciso": "Enciso",
+    "Gaspar Melchor de Jovellanos": "Jovellanos"
+  };
+
   const labelFunc = d => {
 
       if(d.indexOf(' ') === -1)
@@ -138,7 +159,7 @@ export function authorBubble(data, origin, season = 0, threshold = [0,0], season
         return d.substring(0, d.indexOf('('));
       if (d.indexOf(',') !== -1)
         return d.substring(0, d.indexOf(','));
-      return d.substring(d.lastIndexOf(' ')+1);
+      return madridShortened[d]||d.substring(d.lastIndexOf(' ')+1);
     };
 
   const getId = a => {
@@ -177,9 +198,7 @@ export function authorBubble(data, origin, season = 0, threshold = [0,0], season
 
 
 
-  const authorsWithId = authors.map(d => {
 
-  });
   const displayedAuthors = authors.filter(d => hide_unknown ? d.author !== "unknown" : true);
   const chart = BubbleChart(displayedAuthors, {
     //attempt to filter out first names for readability

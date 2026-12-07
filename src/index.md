@@ -81,7 +81,7 @@ const danishPerfAuthors = new Map();
 const danishPerfGenres = new Map();
 for (const work of danish_works) {
   const authors = (work.contributors || [])
-    .filter(c => c.roles?.some(r => ["Playwright", "Librettist", "Author"].includes(r.title)))
+    .filter(c => c.roles?.some(r => ["Playwright", "Librettist", "Author", "Composer", "Choreographer"].includes(r.title)))
     .map(c => c.person?.name)
     .filter(Boolean)
     .join(" ; ");
