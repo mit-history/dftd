@@ -422,6 +422,8 @@ import { rangeInput } from "./components/range_input.js";
     value: [rangeMinYear, rangeMaxYear],
     enableTextInput: true
   });
+  date_range.style.gridTemplateColumns = "auto minmax(0, 240px) auto";
+  date_range.style.justifyContent = "start";
   const defaultDateRange = [rangeMinYear, rangeMaxYear];
   display(activeFilters.yearRange? html`<span style="margin-right: 1rem">Year Range</span>`:html`<span hidden></span>`)
   const date_range_val = activeFilters.yearRange

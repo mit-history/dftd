@@ -106,23 +106,23 @@ export function rangeInput(options = {}) {
   const clamp = (a, b, v) => (v < a ? a : v > b ? b : v);
 
   const inputMin = createEl('input', { props: { type: "number", id: `${scope}-min`, "aria-label": "Range start", min, max: defaultValue[1], step, value: defaultValue[0] } })
-  inputMin.style = "width:5em";
   const inputMax = createEl('input', {props: { type: "number", id: `${scope}-max`, "aria-label": "Range end", min: defaultValue[0], max, step, value: defaultValue[1]}})
-  inputMax.style = "width:5em";
 
   // Will be used to sanitize values while avoiding floating point issues.
   const input = createEl('input', {props: {type: "range", min, max, step}});
 
 const dom = createEl('span', { styles: {
   display: 'grid',
-  gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
+  gridTemplateColumns: enableTextInput
+    ? 'auto minmax(0, 1fr) auto'
+    : 'minmax(0, 1fr)',
   alignItems: 'center',
   gap: '.65rem',
   width: '100%',
   minWidth: '0'
 } })
 
-const rangeSlider = createEl('div', {props: {className: `${scope} range-slider`}, styles: {color, width: cssLength(width) || "100%", minWidth: "0", gridColumn: "1 / -1", boxSizing: "border-box", margin: "0"}});
+const rangeSlider = createEl('div', {props: {className: `${scope} range-slider`}, styles: {color, width: cssLength(width) || "100%", minWidth: "0", boxSizing: "border-box", margin: "0"}});
 const rangeTrack = (controls.track = createEl('div', {props: {className: "range-track"}}));
 
 const rangeTrackZone = (controls.zone = createEl('div', {props: {className: "range-track-zone"}}));
@@ -138,11 +138,27 @@ rangeTrackZone.append(rangeSelect);
 rangeTrack.append(rangeTrackZone);
 rangeSlider.append(rangeTrack, style);
 if (enableTextInput) {
-  inputMin.style.cssText = "width:100%;min-width:0;box-sizing:border-box;";
-  inputMax.style.cssText = "width:100%;min-width:0;box-sizing:border-box;";
-  dom.append(inputMin, inputMax);
+  for (const field of [inputMin, inputMax]) {
+    Object.assign(field.style, {
+      fontVariantNumeric: "tabular-nums",
+      width: "4ch",
+      minWidth: "0",
+      paddingInline: "0.35em",
+      boxSizing: "content-box",
+      textAlign: "center",
+      appearance: "textfield"
+    });
+  }
+  style.textContent += `
+    #${scope}-min::-webkit-inner-spin-button,
+    #${scope}-max::-webkit-inner-spin-button {
+      appearance: none;
+      margin: 0;
+    }`;
+  dom.append(inputMin, rangeSlider, inputMax);
+} else {
+  dom.append(rangeSlider);
 }
-dom.append(rangeSlider);
 
 
 
