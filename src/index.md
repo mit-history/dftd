@@ -14,7 +14,6 @@ function withinGraphBounds(row) {
 
 //TODO: move to data_loaders file in data/ and import combined data
 const french = await FileAttachment("data/french-performances.json").json();
-const french_dates = new Set(french.filter(d=> d.year === 1775).map(d=> d.date))
 const dutch = await FileAttachment("data/dutch-performances.csv").csv({typed: true});
 const saintDomingue = await FileAttachment("data/saint_domingue/formatted_saint_domingue.json").json();
 const london = await FileAttachment('data/london/formatted_london.json').json()
@@ -103,20 +102,8 @@ for (const work of danish_works) {
   }
 }
 
-// helper: make any Strapi date format a usable (number OR "1748-12-16 AD")
-function toDate(value) {
-  if (value instanceof Date) return value;
-  if (typeof value === "number") return new Date(value);
-  if (typeof value === "string") {
-    // strip trailing " AD" if present
-    const clean = value.replace(" AD", "");
-    return new Date(clean);
-  }
-  return null;
-}
-
 const danish = danish_raw.map((perf) => {
-  const d = toDate(perf.date);
+  const d = asDate(perf.date);
   const year = d ? d.getUTCFullYear() : null;
 
   // try to get a title, fall back to Strapi's formatted_title
@@ -227,12 +214,6 @@ body {
 ```
 
 ```js
-const data_origin = new Map();
-data_origin.set("french", french);
-data_origin.set("danish", danish);
-data_origin.set("dutch", dutch);
-data_origin.set("saint-domingue", saintDomingue);
-
 const combined_data = [
   ...danish,
   ...french.map(d => ({ ...d, origin: "french", author: d.author||'unknown' })),
@@ -253,58 +234,6 @@ const combined_data = [
   ...teatroDelPrincipe
 ].filter(withinGraphBounds);
 
-```
-
-
-```js
-//TODO: delete
-function processPerformanceGenres(fullData, comedyData, dramaData, tragedyData, balletData, origin) {
-  const allYears = d3.rollup(fullData, v => v.length, d => d.year);
-  const comedyYears = d3.rollup(comedyData, v => v.length, d => d.year);
-  const dramaYears = d3.rollup(dramaData.concat(tragedyData), v => v.length, d => d.year);
-  const balletYears = d3.rollup(balletData, v => v.length, d => d.year);
-
-  return Array.from(allYears, ([year, total]) => {
-    const comedy = comedyYears.get(year) || 0;
-    const drama = dramaYears.get(year) || 0;
-    const ballet = balletYears.get(year) || 0;
-    const other = total - comedy - drama - ballet;
-    return {
-      year: +year,
-      origin,
-      comedy,
-      drama,
-      ballet,
-      other,
-      percent: {
-        comedy: comedy / total,
-        drama: drama / total,
-        ballet: ballet / total,
-        other: other / total
-      }
-    };
-  });
-}
-```
-
-```js
-function genreLegend() {
-  return Plot.legend({
-    color: {
-      domain: [
-        "danish-comedy", "danish-drama", "danish-ballet", "danish-other",
-        "french-comedy", "french-drama", "french-ballet", "french-other"
-      ],
-      range: ["#fca5a5", "#fb7185", "#ef4444", "#a3a3a3", "#93c5fd", "#60a5fa", "#3b82f6", "#6b7280"],
-      tickFormat: d => {
-        const [orig, genre] = d.split('-');
-        return `${name_map[orig] || orig} - ${genre}`;
-      }
-    },
-    title: "Legend",
-    columns: 2
-  })
-}
 ```
 
 <div>
