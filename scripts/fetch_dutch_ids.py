@@ -9,7 +9,6 @@ import hashlib
 from datetime import date, datetime, timezone
 from pathlib import Path
 import logging
-from bs4 import BeautifulSoup
 from functools import lru_cache
 from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
@@ -24,6 +23,47 @@ NO_AUTHOR_INDEX_PATH = Path("src/data/dutch_plays_without_authors.json")
 CSV_FIELDS = ["id", "date", "playTitle", "authorName", "originalTitle", "originalAuthorName", "translatorName", "genre", "fullTitle"]
 
 
+AUTHOR_PREFIXES = ("author", "originalAuthor")
+LINK_FIELDS = ("Id", "VIAF", "Wikidata", "Label", "WikidataSource")
+CSV_FIELDS += [prefix + field for prefix in AUTHOR_PREFIXES for field in LINK_FIELDS]
+DUTCH_SNAPSHOT = Path(__file__).resolve().parents[1] / "src/data/dutch_data_1638_1815.csv"
+
+
+def read_author_links(path):
+    """Recover embedded links by exact credit, independent of collaborator order."""
+    links = {}
+    with path.open(encoding="utf-8-sig", newline="") as source:
+        for row in csv.DictReader(source):
+            for prefix in AUTHOR_PREFIXES:
+                if not (row.get(prefix + "Id") or row.get(prefix + "Wikidata") or row.get(prefix + "VIAF")):
+                    continue
+                names = re.split(r"[;|]", row[prefix + "Name"])
+                columns = []
+                for field in LINK_FIELDS:
+                    raw = row.get(prefix + field)
+                    columns.append(raw.split(";") if raw else [""] * len(names))
+                for name, *values in zip(names, *columns, strict=True):
+                    if not any(values):
+                        continue
+                    name = name.strip()
+                    link = dict(zip(LINK_FIELDS, values))
+                    if links.setdefault(name, link) != link:
+                        raise ValueError(f"Conflicting Dutch author links for {name}")
+    return links
+
+
+def carry_author_links(row, links):
+    for prefix in AUTHOR_PREFIXES:
+        if not row.get(prefix + "Name"):
+            continue
+        names = re.split(r"[;|]", row[prefix + "Name"])
+        credits = [links.get(n.strip(), {}) for n in names]
+        for field in LINK_FIELDS:
+            values = [credit.get(field, "") for credit in credits]
+            if any(values):
+                row[prefix + field] = ";".join(values)
+
+
 def inferred_translators(row):
     """Infer translators/adapters from creators only when original authors are known."""
     originals = {name.strip().casefold() for name in (row.get("originalAuthorName") or "").split(";") if name.strip()}
@@ -33,14 +73,14 @@ def inferred_translators(row):
     return "; ".join(sorted(name for name in creators if name.casefold() not in originals)) or None
 
 
-def backfill_translators(output_path, checkpoint_path, state):
+def backfill_translators(output_path, checkpoint_path, state, links=None):
     """Upgrade committed CSV rows and keep the resume byte offset in sync."""
     with output_path.open("rb") as source:
         committed = source.read(state["csv_bytes"]).decode("utf-8")
     committed_count = sum(1 for _ in csv.DictReader(io.StringIO(committed)))
     with output_path.open(encoding="utf-8", newline="") as source:
         reader = csv.DictReader(source)
-        if "translatorName" in (reader.fieldnames or []):
+        if set(CSV_FIELDS).issubset(reader.fieldnames or []):
             return
         rows = list(reader)
     temporary = output_path.with_suffix(output_path.suffix + ".tmp")
@@ -49,7 +89,9 @@ def backfill_translators(output_path, checkpoint_path, state):
         writer.writeheader()
         committed_bytes = output.tell()
         for index, row in enumerate(rows, 1):
-            row["translatorName"] = inferred_translators(row)
+            row.setdefault("translatorName", inferred_translators(row))
+            if links:
+                carry_author_links(row, links)
             writer.writerow(row)
             if index == committed_count:
                 committed_bytes = output.tell()
@@ -157,6 +199,7 @@ def fetch_webpage(url):
 
 # uses bs4 to parse html data on university page
 def parse_metadata(html):
+    from bs4 import BeautifulSoup
     soup = BeautifulSoup(html, "html.parser")
     date = soup.select_one('time[property~="schema:startDate"]')
     title = soup.select_one('[property~="schema:headline"]')
@@ -297,6 +340,7 @@ def get_show_html(url):
 
 
 def fill_from_html(row, show_url, performance_url, work, original_url):
+    from bs4 import BeautifulSoup
     soup = BeautifulSoup(get_show_html(show_url), "html.parser")
     fragment = urlsplit(performance_url or "").fragment
     anchor = None
@@ -425,7 +469,12 @@ def main(output_path=Path("src/data/dutch_show_data.csv"), restart=False):
         # Discard rows written after the last completed batch to avoid duplicates.
         with output_path.open("r+b") as output:
             output.truncate(state["csv_bytes"])
-        backfill_translators(output_path, checkpoint_path, state)
+    # Load the source before opening a replacement for writing.
+    links = read_author_links(DUTCH_SNAPSHOT) if DUTCH_SNAPSHOT.exists() else {}
+    if output_path.exists() and output_path.resolve() != DUTCH_SNAPSHOT:
+        links.update(read_author_links(output_path))
+    if resume:
+        backfill_translators(output_path, checkpoint_path, state, links)
     records = list(csv.DictReader(io.StringIO(query_sparql(state["last_id"]))))
     with output_path.open("a" if resume else "w", encoding="utf-8", newline="") as output:
         writer = csv.DictWriter(output, fieldnames=CSV_FIELDS)
@@ -438,6 +487,8 @@ def main(output_path=Path("src/data/dutch_show_data.csv"), restart=False):
         while records:
             rows = parse_api_rows(records, html_fallback=True)
             rows.sort(key=lambda row: row["id"])
+            for row in rows:
+                carry_author_links(row, links)
             writer.writerows(rows)
             output.flush()
             os.fsync(output.fileno())

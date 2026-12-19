@@ -41,7 +41,8 @@ function exportCsv(keys) {
     if (!rows.length) throw new Error(`No records returned for ${key}`);
     // Keep surname commas intact. Multiple authors share one cell, as in Amsterdam.
     const values = rows.map(row => ({ ...row, authors: row.authors.join("; ") }));
-    writeFileSync(new URL(`${key}.csv`, output), csvFormat(values, columns) + "\n");
+    const fields = "viaf_id" in rows[0] ? [...columns, "viaf_id", "wikidata_id"] : columns;
+    writeFileSync(new URL(`${key}.csv`, output), csvFormat(values, fields) + "\n");
     console.log(`${key}.csv: ${rows.length} records`);
   }
 }

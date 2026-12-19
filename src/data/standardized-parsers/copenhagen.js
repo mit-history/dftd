@@ -1,4 +1,4 @@
-import { iso, json, record } from "./standardizer.js";
+import { withAuthorLinks, iso, json, record } from "./standardizer.js";
 
 export function danish(rows, works) {
   const roles = new Set(["Playwright", "Librettist", "Author", "Composer", "Choreographer"]);
@@ -18,11 +18,12 @@ export function danish(rows, works) {
     const items = linked?.size ? [...linked] : [...(r.production?.works ?? [])];
     if (!items.length) items.push({});
     return items.map(work => {
-      const credits = (work.contributors ?? []).filter(c => c.roles?.some(role => roles.has(role.title)))
-        .map(c => c.person?.name).filter(Boolean);
+      const people = (work.contributors ?? []).filter(c => c.roles?.some(role => roles.has(role.title)))
+        .map(c => c.person).filter(p => p?.name);
       const genre = work.genres?.map(g => g.name).filter(Boolean).join("; ") || work.genre?.name;
-      return record("danish", iso(r.date), work.title || fallback,
-        credits.length ? credits : work.author?.name ?? work.author, genre, r.place?.name);
+      return withAuthorLinks(record("danish", iso(r.date), work.title || fallback,
+        people.length ? people.map(p => p.name) : work.author?.name ?? work.author, genre, r.place?.name),
+        people.length ? people : work.author?.name ? [work.author] : []);
     });
   });
 }
