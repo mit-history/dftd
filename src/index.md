@@ -13,7 +13,7 @@ function withinGraphBounds(row) {
 }
 
 //TODO: move to data_loaders file in data/ and import combined data
-const french = await FileAttachment("data/french-performances.json").json();
+const french = await FileAttachment("data/french-performances-new.csv").csv({typed: true});
 const dutch = await FileAttachment("data/dutch-performances.csv").csv({typed: true});
 const saintDomingue = await FileAttachment("data/saint_domingue/formatted_saint_domingue.json").json();
 const london = await FileAttachment('data/london/formatted_london.json').json()
