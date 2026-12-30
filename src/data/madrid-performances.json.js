@@ -34,13 +34,17 @@ export async function load() {
     for(const theater of Object.keys(madrid)){
         madrid[theater] = XLSX.utils.sheet_to_json(workbook.Sheets[theater]).reduce((acc, p) => {
             const dateString = getVal(p['Performance Date'])?.split(' ');
+            const receipts = (v => v == null || isNaN(v) ? null : Number(v))(
+                getVal(p['Play 1 Box Office Receipts'] ?? p['Box Office Receipts'])
+            );
             for (let i = 1; i < 4; i++){
                 const g = {
                     title: getVal(p[`Play ${i} Title`]),
                     author: getVal(p[`Author 1 Play ${i} Name`]),
                     genre: getVal(p[`Play ${i} Genre`]),
                     date: dateString? new Date(Number(dateString[2]), MONTHS[dateString[1]], Number(dateString[0])):null,
-                    year: dateString? dateString[2]:null
+                    year: dateString? dateString[2]:null,
+                    receipts: i === 1 ? receipts : null
                 };
 
                 if (p[`Author 2 Play ${i} Name`])
