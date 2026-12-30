@@ -5,7 +5,8 @@ const visualizationIcons = {
   "authorShare": "/images/bar-chart.svg",
   "author_bubble": "/images/bubble.svg",
   "nola-genre-bubble": "/images/bubble.svg",
-  "calendar": "/images/calendar.svg"
+  "calendar": "/images/calendar.svg",
+  "receipts": "/images/line-chart.svg"
 };
 function visualizationIcon(id) {
   const icon = document.createElement("img");
@@ -38,6 +39,10 @@ const visualizationGroups = [
   {
     label: "Performance Calendar",
     options: [["calendar", "Calendar"]]
+  },
+  {
+    label: "Receipts Visualizations",
+    options: [["receipts", "Receipts"]]
   }
 ];
 
