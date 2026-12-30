@@ -74,6 +74,18 @@ const name_map = {
   'teatro del principe': 'Teatro del Príncipe (Madrid)'
 };
 
+const name_and_currency_map = {
+  'french': 'Receipt amounts / livres/francs',
+  'dutch': 'Receipt amounts / guilders',
+  'danish': 'Receipt amounts',
+  'saint-domingue': 'Receipt amounts',
+  'covent garden': 'Receipt amounts / pounds',
+  'drury lane': 'Receipt amounts / pounds',
+  'new orleans': 'Receipt amounts',
+  'teatro de la cruz': 'Receipt amounts / reales',
+  'teatro del principe': 'Receipt amounts / reales'
+};
+
 //TODO: move to data_loaders file
 // Load & normalize the Danish performances directly from the raw JSON
 const danish_raw = await FileAttachment("data/danish-performances.json").json();
@@ -233,6 +245,27 @@ const combined_data = [
 
 ```
 
+```js
+const coventGardenReceipts = (await FileAttachment("data/london/cg_receipts.csv").csv({typed: true}))
+  .map(d => ({...d, origin: "covent garden", year: d.date.getUTCFullYear(), receipts: d.receipts}));
+const druryLaneReceipts = (await FileAttachment("data/london/dl_receipts.csv").csv({typed: true}))
+  .map(d => ({...d, origin: "drury lane", year: d.date.getUTCFullYear(), receipts: d.receipts}));
+const dutchReceipts = (await FileAttachment("data/dutch-performances-receipts.csv").csv({typed: true}))
+  .map(d => ({...d, origin: "dutch", year: d.year, receipts: d.receipts}));
+const frenchPerformanceNights = [...new Map(french.map(d => [+d.date, d])).values()];
+const receiptEntries = [
+  ...teatroDeLaCruz,
+  ...teatroDelPrincipe,
+  ...coventGardenReceipts,
+  ...druryLaneReceipts,
+  ...dutchReceipts,
+  ...frenchPerformanceNights.map(d => ({...d, origin: "french", author: d.author||'unknown'})),
+]
+  .filter(d => d.receipts != null && d.date)
+  .map(d => ({origin: d.origin, year: Number(d.year), date: d.date, receipts: d.receipts}));
+const receiptOrigins = originOptions.filter(o => receiptEntries.some(d => d.origin === o));
+```
+
 <div>
 
 <div class="controls-workspace" data-panel="visualizations">
@@ -269,7 +302,10 @@ const vizLabelById = {
   "authorBubble": "Author Bubble",
 
   "calendar": "Calendar",
-  "nola-genre-bubble": "NOLA Genre Bubble"
+  "nola-genre-bubble": "NOLA Genre Bubble",
+
+  // receipts
+  "receipts": "Receipts"
 };
 
 
@@ -291,6 +327,7 @@ const bubble = viz.includes("Author Bubble");
 const calendar = viz.includes("Calendar");
 const nolaBubble = viz.includes("NOLA Genre Bubble");
 const heatMap = viz.includes("Heat Map");
+const receipts = viz.includes("Receipts");
 
 const vizFilterConfig = {
   "Number of Performances": { yearRange: true, origins: true },
@@ -299,7 +336,8 @@ const vizFilterConfig = {
   "Author Share": { yearRange: true, origins: true },
   "Author Bubble": { yearRange: true, authorBubbleControls: true, origins: true },
   "Calendar": { calendarControls: true, origins: true },
-  "NOLA Genre Bubble": { nolaGenres: true }
+  "NOLA Genre Bubble": { nolaGenres: true },
+  "Receipts": { yearRange: true, receiptsControls: true }
 };
 
 const activeFilters = Object.assign(
@@ -455,6 +493,17 @@ if(!overTime)
 ```
 </section>
 
+```js
+// filter for comparing receipts of 2 theaters
+const receipts_theater_1 = Inputs.select(receiptOrigins, {
+  label: "Theater 1", value: receiptOrigins[0], format: d => name_map[d] || d
+});
+const receipts_theater_2 = Inputs.select(receiptOrigins, {
+  label: "Theater 2", value: receiptOrigins[1] ?? receiptOrigins[0], format: d => name_map[d] || d
+});
+const receipts_1 = Generators.input(receipts_theater_1);
+const receipts_2 = Generators.input(receipts_theater_2);
+```
 
 ```js
 const percent_absolute = Inputs.radio(["percentage", "absolute"], {label: "Mode", value: "percentage"});
@@ -518,6 +567,12 @@ calendar
 ```js
 nolaBubble
   ? visualizationFilterSection("NOLA Genre Bubble", [nolaGenreInput])
+  : html`<span hidden></span>`
+```
+
+```js
+receipts
+  ? visualizationFilterSection("Receipts", [receipts_theater_1, receipts_theater_2])
   : html`<span hidden></span>`
 ```
 
@@ -744,6 +799,44 @@ console.log(`madrid: ${teatroDeLaCruz.filter(p=>(p.author != 'Unknown')).length}
 console.log(teatroDeLaCruz)
 ```
 
+```js
+import {receipts_chart_yearly_avg} from "./components/receipts-chart.js";
+if(receipts) {
+  const start_year = start_date.getUTCFullYear();
+  const end_year = end_date.getUTCFullYear();
+  const rows = receiptEntries.filter(d =>
+    d.year >= start_year && d.year <= end_year && [receipts_1, receipts_2].includes(d.origin)
+  );
+  const performance_days = [...d3.rollup(
+    rows,
+    v => new Set(
+      v.map(d => asDate(d.date)).filter(dt => dt && !isNaN(dt)).map(dt => dt.toISOString().slice(0, 10))
+    ).size,
+    d => d.origin,
+    d => d.year
+  )].flatMap(([origin, by_year]) => [...by_year].map(([year, count]) => ({origin, year, count})));
+  display(
+    rows.length > 0
+      ? html`<div class="full-bleed">
+          <h2>Yearly Box Office Receipts (Average per Performance Night)</h2>
+          ${receipts_chart_yearly_avg(rows, {
+            origins: [receipts_1, receipts_2],
+            start_year,
+            end_year,
+            performance_days: performance_days,
+            color_map: color_map,
+            name_map: name_map,
+            name_and_currency_map: name_and_currency_map,
+            width: chartWidth,
+          })}
+        </div>`
+      : html`<div>No data.</div>`
+  );
+}
+else {
+  display(html`<span hidden></span>`);
+}
+```
 
 ```js
 const genre_data = formatted_data
