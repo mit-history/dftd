@@ -30,20 +30,26 @@
         <strong>Transnational Stages</strong> is a digital humanities project that builds on the foundation of several extant theater history projects. Our aim is to create a way for theater historians, performance studies scholars, and others interested in theater in the eighteenth-century Atlantic world to compare performance practices and economic data in different theatrical venues, and to trace the mobility of authors, performers, and repertory across national boundaries.
       </p>
 
-      <p>
-        <u>History</u>
-      </p>
+      <nav aria-label="About page sections">
+        <ul>
+          <li><a href="#history">History</a></li>
+          <li><a href="#current-state">Current State</a></li>
+          <li><a href="#future-directions">Future Directions</a></li>
+          <li><a href="#note-on-language">Note on Language</a></li>
+          <li><a href="#our-team">Our Team</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="history">History</h2>
 
       <p>
-        The project began as a collaboration between Professor Ulla Kallenbach at the University of Bergen (Norway) and Professors Jeff Ravel and Anne McCants at MIT. It was funded initially by a Seed Funds grant provided by <a href="https://misti.mit.edu/" class="link">MISTI</a>, MIT's Global Experiences Program, with supplemental support from the University of Bergen. The three collaborators have reached out to colleagues who have compiled datasets on theater performance in several venues in Europe and the Americas. Our goal to date has been to create visualizations that allow users to compare data on authors, genres, and performance frequency across the national boundaries in which theater history is traditionally studied. Our work began in Fall 2024 and has featured project planning meetings at MIT and the University of Bergen. In between these meetings, project partners have generously shared their datasets, allowing us to assemble them in our repository and link them to a series of experimental visualizations, which you will find <a href="{base}/explore" class="link">here</a>. The project is currently served from the MIT History Department’s GitHub repository, but in Spring 2027 it will be transferred to servers at the University of Bergen.
+        The project began as a collaboration between Professor Ulla Kallenbach at the University of Bergen (Norway) and Professors Jeff Ravel and Anne McCants at MIT. It was funded initially by a Seed Funds grant provided by <a href="https://misti.mit.edu/">MISTI</a>, MIT's Global Experiences Program, with supplemental support from the University of Bergen. The three collaborators have reached out to colleagues who have compiled datasets on theater performance in several venues in Europe and the Americas. Our goal to date has been to create visualizations that allow users to compare data on authors, genres, and performance frequency across the national boundaries in which theater history is traditionally studied. Our work began in Fall 2024 and has featured project planning meetings at MIT and the University of Bergen. In between these meetings, project partners have generously shared their datasets, allowing us to assemble them in our repository and link them to a series of experimental visualizations, which you will find <a href="{base}/explore">here</a>. The project is currently served from the MIT History Department’s GitHub repository, but in Spring 2027 it will be transferred to servers at the University of Bergen.
       </p>
 
-      <p>
-        <u>Current State</u>
-      </p>
+      <h2 id="current-state">Current State</h2>
 
       <p>
-        At the end of 2026, we are able to offer tools to visualize comparisons between seven theater venues in five European capitals and two sites in the Americas. The majority of this data derives from the second half of the eighteenth century; for a better sense of the current chronological scope of the project, see this <a href="{base}/timeline" class="link">timeline</a>. The tools we have created allow one to study the frequency of author performance within and across these different venues. They permit users to better understand the performance rates of different genres in various national settings. Finally, they allow researchers to get a sense of the frequency with which troupes on these stages performed across half a century. In all instances, we have created tools which we hope will allow researchers and others curious about theater history and the cultural history of the period to formulate questions that transcend national borders in this cosmopolitan age. The datasets we make available here do not contain the full amount of information compiled by our project partners on their <a href="{base}/affiliates" class="link">various web sites</a>. The heterogeneity of the historical record has forced us to focus on the most basic comparative categories. We urge our users, once they have explored our tools, to continue their investigations by digging deeper into the data our project partners have made available, and of course to explore other online and physical archives relevant to this history.
+        At the end of 2026, we are able to offer tools to visualize comparisons between seven theater venues in five European capitals and two sites in the Americas. The majority of this data derives from the second half of the eighteenth century; for a better sense of the current chronological scope of the project, see this <a href="{base}/timeline">timeline</a>. The tools we have created allow one to study the frequency of author performance within and across these different venues. They permit users to better understand the performance rates of different genres in various national settings. Finally, they allow researchers to get a sense of the frequency with which troupes on these stages performed across half a century. In all instances, we have created tools which we hope will allow researchers and others curious about theater history and the cultural history of the period to formulate questions that transcend national borders in this cosmopolitan age. The datasets we make available here do not contain the full amount of information compiled by our project partners on their <a href="{base}/affiliates">various web sites</a>. The heterogeneity of the historical record has forced us to focus on the most basic comparative categories. We urge our users, once they have explored our tools, to continue their investigations by digging deeper into the data our project partners have made available, and of course to explore other online and physical archives relevant to this history.
       </p>
 
       <p>
@@ -62,9 +68,7 @@
         </li>
       </ul>
 
-      <p>
-        <u>Future Directions</u>
-      </p>
+      <h2 id="future-directions">Future Directions</h2>
 
       <p>
         Going forward, we plan to expand our project in several different ways. First, in Spring 2027 we will be expanding the chronological scope of our data for the London and Madrid theaters. The London datasets will run from 1737 to 1800, and the Madrid datasets from 1708 to 1808.
@@ -83,23 +87,19 @@
       </p>
 
       <p>
-        We welcome your comments and suggestions about our work and invite to you to join us if you are interested. Please contact <a href="mailto:ravel@mit.edu" class="link">Jeff Ravel</a>, Professor Emeritus of History at MIT, or <a href="mailto:ulla.kallenbach@uib.no" class="link">Ulla Kallenbach</a>, Professor of Theatre Studies at the University of Bergen, to get involved.
+        We welcome your comments and suggestions about our work and invite to you to join us if you are interested. Please contact <a href="mailto:ravel@mit.edu">Jeff Ravel</a>, Professor Emeritus of History at MIT, or <a href="mailto:ulla.kallenbach@uib.no">Ulla Kallenbach</a>, Professor of Theatre Studies at the University of Bergen, to get involved.
       </p>
 
-      <p>
-        <u>Note on Language</u>
-      </p>
+      <h2 id="note-on-language">Note on Language</h2>
 
       <p>
-        At present the language of this web site is English, because it is the language most common to all of our affiliated project partners. We realize, however, that users may desire access in other languages, which is an entirely appropriate expectation for a project with a transnational focus. Inspired by the tri-lingual web site created by the <a href="https://www.theatreinsaintdomingue.org/" class="link">Theatre in Saint-Domingue</a> team, we hope to be able to offer other language options in the future.
+        At present the language of this web site is English, because it is the language most common to all of our affiliated project partners. We realize, however, that users may desire access in other languages, which is an entirely appropriate expectation for a project with a transnational focus. Inspired by the tri-lingual web site created by the <a href="https://www.theatreinsaintdomingue.org/">Theatre in Saint-Domingue</a> team, we hope to be able to offer other language options in the future.
       </p>
 
-      <p>
-        <u>Our Team</u>
-      </p>
+      <h2 id="our-team">Our Team</h2>
 
       <p>
-        The Transnational Stages web site and data visualizations have been created by the following members of the MIT and Wellesley College communities: Rhea Bhattacharjee, Akosua Essah, Tristan Hoang, Nony Otu Ugwu, Lara Semes, Beatriz Valero de Urquía, and Elaine Yang. We are grateful for technical support from Rebecca Black and Jamie Folsom at <a href="https://www.performantsoftware.com/" class="link">Performant Software Solutions</a>.
+        The Transnational Stages web site and data visualizations have been created by the following members of the MIT and Wellesley College communities: Rhea Bhattacharjee, Akosua Essah, Tristan Hoang, Nony Otu Ugwu, Lara Semes, Beatriz Valero de Urquía, and Elaine Yang. We are grateful for technical support from Rebecca Black and Jamie Folsom at <a href="https://www.performantsoftware.com/">Performant Software Solutions</a>.
       </p>
     </div>
 
@@ -207,20 +207,17 @@
     line-height: 1.7;
   }
 
+  .about-text h2 {
+    font: inherit;
+    text-decoration: underline;
+    margin: 1em 0;
+    scroll-margin-top: 6rem;
+  }
+
   .caption {
     font-size: 0.9rem;
     color: #666;
     margin-top: 3rem;
     text-align: center;
-  }
-
-  a.link {
-    color: #393ed7;
-    text-decoration: underline;
-    font-weight: bold;
-  }
-
-  a.link:hover {
-    color: #a3c4e9;
   }
   </style>
